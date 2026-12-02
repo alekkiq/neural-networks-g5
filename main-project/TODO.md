@@ -9,7 +9,7 @@ The brief says the documentation must be written without AI, so use this list as
 ## 1. Fix first (contradictions a grader will spot)
 
 - [] **Data Preparation text is wrong.** It says "The pictures are scaled and not cropped", but `image_dataset_from_directory(crop_to_aspect_ratio=True)` and `load_img(keep_aspect_ratio=True)` both **center crop**. Rewrite it (cropping keeps proportions but can cut off the edges of the object).
-- [ ] Business understanding mentions **VGG16**, which is never used. Replace with EfficientNetB3.
+- [x] Business understanding mentions **VGG16**, which is never used. Replace with EfficientNetB3.
 - [ ] Pipeline markdown says **A100 GPU**. Check which GPU Colab actually gave (L4?) and fix it.
 - [x] The `google.colab` Drive cell **crashes outside Colab** and breaks the local run and HTML export. Wrap it in `try/except ImportError` or put it behind a flag.
 - [ ] The notebook calls EfficientNetB3 "lightweight" but `app.py` calls it **"heaviest"**. EfficientNetB3 has 10.8M params and ResNet50 has 23.6M, so fix `app.py`.
