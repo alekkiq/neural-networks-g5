@@ -19,7 +19,7 @@ The brief says the documentation must be written without AI, so use this list as
 
 ## 2. Technical implementation (50%)
 
-- [x] **Make the notebook run top to bottom** (you need it for the .html). Execution counts are out of order because Colab and local runs are mixed. Add a `TRAIN = False` flag: on Colab it trains, locally it loads `models/*.keras` and `models/*.csv`.
+- [ ] **Make the notebook run top to bottom** (you need it for the .html). Execution counts are out of order because Colab and local runs are mixed. Add a `TRAIN = False` flag: on Colab it trains, locally it loads `models/*.keras` and `models/*.csv`.
 - [x] Reproducibility: `keras.utils.set_random_seed(42)` at the top, seed the `random.sample` in the sample pictures cell, print Python / Keras / TensorFlow versions and the GPU.
 - [x] Add `requirements.txt` (keras, tensorflow, kagglehub, scikit-learn, pandas, matplotlib, pillow, gradio).
 - [x] Data quality check: unreadable files, width/height histogram, **duplicate or near-duplicate images** (perceptual hash, e.g. `imagehash`) and whether duplicates end up in both train and test (that would be leakage).
