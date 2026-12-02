@@ -11,7 +11,7 @@ The brief says the documentation must be written without AI, so use this list as
 - [] **Data Preparation text is wrong.** It says "The pictures are scaled and not cropped", but `image_dataset_from_directory(crop_to_aspect_ratio=True)` and `load_img(keep_aspect_ratio=True)` both **center crop**. Rewrite it (cropping keeps proportions but can cut off the edges of the object).
 - [ ] Business understanding mentions **VGG16**, which is never used. Replace with EfficientNetB3.
 - [ ] Pipeline markdown says **A100 GPU**. Check which GPU Colab actually gave (L4?) and fix it.
-- [ ] The `google.colab` Drive cell **crashes outside Colab** and breaks the local run and HTML export. Wrap it in `try/except ImportError` or put it behind a flag.
+- [x] The `google.colab` Drive cell **crashes outside Colab** and breaks the local run and HTML export. Wrap it in `try/except ImportError` or put it behind a flag.
 - [ ] The notebook calls EfficientNetB3 "lightweight" but `app.py` calls it **"heaviest"**. EfficientNetB3 has 10.8M params and ResNet50 has 23.6M, so fix `app.py`.
 - [ ] `app.py` Dropdown default `"ResNet50 (fine-tuned)"` is **not one of the choices**, so the demo starts with no model. Use `list(MODEL_FILES)[1]`. Also a space is missing after `"e-waste,"` in the description.
 - [ ] Model name `efficientnetb3_frozen` stays the same after fine-tuning. Rename it or mention it.
@@ -20,21 +20,21 @@ The brief says the documentation must be written without AI, so use this list as
 ## 2. Technical implementation (50%)
 
 - [ ] **Make the notebook run top to bottom** (you need it for the .html). Execution counts are out of order because Colab and local runs are mixed. Add a `TRAIN = False` flag: on Colab it trains, locally it loads `models/*.keras` and `models/*.csv`.
-- [ ] Reproducibility: `keras.utils.set_random_seed(42)` at the top, seed the `random.sample` in the sample pictures cell, print Python / Keras / TensorFlow versions and the GPU.
-- [ ] Add `requirements.txt` (keras, tensorflow, kagglehub, scikit-learn, pandas, matplotlib, pillow, gradio).
-- [ ] Data quality check: unreadable files, width/height histogram, **duplicate or near-duplicate images** (perceptual hash, e.g. `imagehash`) and whether duplicates end up in both train and test (that would be leakage).
-- [ ] Show class counts **per split** (train / val / test), since the split is not stratified.
+- [x] Reproducibility: `keras.utils.set_random_seed(42)` at the top, seed the `random.sample` in the sample pictures cell, print Python / Keras / TensorFlow versions and the GPU.
+- [x] Add `requirements.txt` (keras, tensorflow, kagglehub, scikit-learn, pandas, matplotlib, pillow, gradio).
+- [x] Data quality check: unreadable files, width/height histogram, **duplicate or near-duplicate images** (perceptual hash, e.g. `imagehash`) and whether duplicates end up in both train and test (that would be leakage).
+- [x] Show class counts **per split** (train / val / test), since the split is not stratified.
 - [ ] State that val and test do not overlap: with `subset="both"` Keras does not shuffle the validation set, so `take` / `skip` is deterministic (checked in the Keras 3 source).
-- [ ] Visualize augmentation: one image plus 8 augmented versions. Explain that the random layers only run in training and are off at inference.
+- [x] Visualize augmentation: one image plus 8 augmented versions. Explain that the random layers only run in training and are off at inference.
 - [ ] **Hyperparameter table** for every model: optimizer, LR, weight decay, batch size, dropout, label smoothing, max epochs, EarlyStopping patience, ReduceLROnPlateau, unfrozen layers, trainable params. Give a reason for each choice.
 - [ ] Document the **unequal training setups** as a limitation (or retrain to match):
   - ResNet50: CE + label smoothing 0.1, AdamW, dropout 0.5, fine-tune LR 1e-5, only `conv5_` unfrozen
   - EfficientNetB3: plain CE, Adam, dropout 0.3, fine-tune LR 1e-4, last 100 layers unfrozen
   - ReduceLROnPlateau only on the own CNN
-- [ ] ResNet fine-tuning had its **best epoch at 30 of 30**, so it was still improving when the epoch limit stopped it. Mention it (or train longer).
+- [x] ResNet fine-tuning had its **best epoch at 30 of 30**, so it was still improving when the epoch limit stopped it. Mention it (or train longer).
 - [ ] Explain why **train accuracy is below val accuracy** in the frozen phase (augmentation and dropout are only active during training).
 - [ ] Mention train/serve consistency: `app.py` uses `ImageOps.fit` (center crop, same as training) and `exif_transpose` for phone photos.
-- [ ] Clean up the code: duplicate imports (pandas, matplotlib, keras imported again in several cells), one shared plotting function, consistent paths (training writes to the working dir, evaluation reads `models/`).
+- [x] Clean up the code: duplicate imports (pandas, matplotlib, keras imported again in several cells), one shared plotting function, consistent paths (training writes to the working dir, evaluation reads `models/`).
 - [ ] Optional, needs a GPU: own CNN **without** augmentation (augmentation ablation), MobileNetV3 as a real edge model, longer ResNet fine-tuning.
 
 ## 3. Analysis and evaluation (30%)
@@ -55,7 +55,7 @@ The brief says the documentation must be written without AI, so use this list as
 - [ ] **(no training)** **Error cost matrix**: e-waste predicted as trash is dangerous, paper vs cardboard is mild. Compute a weighted cost per model.
 - [ ] **(no training)** **t-SNE** of the GlobalAveragePooling embeddings, colored by class.
 - [ ] **(no training)** Real-world test with your **own phone photos** (domain shift). Compare accuracy on them to test set accuracy.
-- [ ] **(no training)** One figure with all learning curves, frozen and fine-tuned joined, with a vertical line where fine-tuning starts.
+- [x] **(no training)** One figure with all learning curves, frozen and fine-tuned joined, with a vertical line where fine-tuning starts.
 - [ ] Check results against the goals in Business understanding: own CNN 60 to 70% (got 68.5%, met), fine-tuned over 80% (got 90.5%, met).
 - [ ] Critical reflection: strengths, weaknesses, which classes fail and why, dataset bias (studio vs real photos), how the 9 classes map to real Finnish sorting bins.
 
