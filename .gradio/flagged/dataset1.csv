@@ -1,0 +1,2 @@
+Upload a photo,Model,Prediction,timestamp
+.gradio/flagged/Upload a photo/92a90b9478d10dd53a4a/image.png,"EfficientNetB3 fine tuned (our main model, 10.8M params)","{""label"": ""organic"", ""confidences"": [{""label"": ""organic"", ""confidence"": 0.9977774024009705}, {""label"": ""paper"", ""confidence"": 0.0013073020381852984}, {""label"": ""textile"", ""confidence"": 0.0007037068717181683}, {""label"": ""e-waste"", ""confidence"": 0.00017265004862565547}, {""label"": ""metal"", ""confidence"": 1.60387389769312e-05}]}",2026-12-02 14:32:11.748917

@@ -5,6 +5,7 @@ pandas
 matplotlib
 pillow
 scikit-learn
+scipy
 kagglehub
 gradio
 jupyter
