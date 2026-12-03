@@ -25,7 +25,7 @@ CLASS_NAMES = [
     "paper", "plastic", "textile", "trash",
 ]
 
-IMG_SIZE = (224, 224)
+IMG_SIZE = (300, 300)
 
 MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
 
@@ -53,7 +53,7 @@ def predict(image, model_choice):
 
     # Phone photos store their rotation in EXIF. exif_transpose turns the photo upright first.
     image = ImageOps.exif_transpose(image).convert("RGB")
-    # Cut the centered square and resize it to 224x224, like crop_to_aspect_ratio in the notebook
+    # Cut the centered square and resize it to 300x300, like crop_to_aspect_ratio in the notebook
     image = ImageOps.fit(image, IMG_SIZE, method=Image.BILINEAR)
     # The models take pixels from 0 to 255 and scale them inside the model
     x = np.array(image, dtype="float32")[None, ...]
