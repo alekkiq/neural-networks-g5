@@ -32,11 +32,11 @@ MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
 # Name in the dropdown and the saved model file. The parameter counts come from the model summaries.
 MODEL_FILES = {
     "EfficientNetB3 fine tuned (our main model, 10.8M params)": "efficientnetb3_finetuned_deep.keras",
-    "ResNet50 fine tuned (most accurate, 23.6M params)": "resnet50_finetuned_v2.keras",
+    "ResNet50 fine tuned (23.6M params)": "resnet50_finetuned_v2.keras",
     "Own CNN (lightest, 0.7M params)": "own_cnn_best.keras",
 }
 
-# The app starts with our main model. It is less than half the size of ResNet50 and almost as accurate.
+# The app starts with our main model. It is less than half the size of ResNet50 and slightly more accurate.
 DEFAULT_MODEL = "EfficientNetB3 fine tuned (our main model, 10.8M params)"
 
 # Load every model once when the app starts, so a prediction only runs the model
